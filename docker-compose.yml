@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  job-aggregator:
+    build: .
+    container_name: job-aggregator
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/jobs.db
+    restart: unless-stopped
